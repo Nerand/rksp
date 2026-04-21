@@ -1,0 +1,57 @@
+openapi: 3.0.3
+info:
+  title: Report Service API
+  version: 1.0.0
+
+paths:
+  /report/events:
+    post:
+      operationId: saveEvents
+      tags:
+        - Report
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/UserEvent'
+      responses:
+        '200':
+          description: OK
+
+  /report/stats:
+    get:
+      operationId: getStats
+      tags:
+        - Report
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EventStat'
+
+components:
+  schemas:
+    UserEvent:
+      type: object
+      properties:
+        eventType:
+          type: string
+        eventTime:
+          type: string
+          format: date-time
+
+    EventStat:
+      type: object
+      properties:
+        eventType:
+          type: string
+        count:
+          type: integer
+          format: int64
